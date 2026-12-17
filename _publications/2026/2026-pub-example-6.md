@@ -2,11 +2,11 @@
 title:          "PulseQuant: Propagation-Guided Subspace Correction for 4-Bit Video Diffusion Transformers"
 date:           2026-09-30 00:01:00 +0800
 selected:       true
-pub:            "arXiv 2609.33384"
+pub:            "International Conference on Learning Representation, ICLR"
 # pub_pre:        "Submitted to "
 # pub_post:       'Under review.'
-# pub_last:       '<span class="badge badge-pill badge-custom badge-secondary">Conference</span>'
-# pub_date:       "2026"
+pub_last:       '<span class="badge badge-pill badge-custom badge-secondary">Conference</span>'
+pub_date:       "2027"
 
 abstract: >-
   -
