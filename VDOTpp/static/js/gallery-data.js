@@ -16,7 +16,7 @@ window.VDOTPP_DATA = {
       cols: 3,
       items: [
         { label: "Wan2.1-14B Teacher", spec: "50×2 NFE · CFG 5.0", src: "static/videos/t2v/case1/wan14b.mp4" },
-        { label: "AccVideo", spec: "10 NFE · CFG 1.0", src: "static/videos/t2v/case1/accvideo.mp4" },
+        { label: "AccVideo", spec: "5 NFE · CFG 1.0", src: "static/videos/t2v/case1/accvideo.mp4" },
         { label: "CausVid", spec: "4 NFE · CFG 1.0", src: "static/videos/t2v/case1/causvid.mp4" },
         { label: "DMD2", spec: "4 NFE · CFG 1.0", src: "static/videos/t2v/case1/dmd2.mp4" },
         { label: "VDOT (Balanced L2)", spec: "4 NFE · CFG 1.0", src: "static/videos/t2v/case1/vdot.mp4" },
@@ -30,7 +30,7 @@ window.VDOTPP_DATA = {
       cols: 3,
       items: [
         { label: "Wan2.1-14B Teacher", spec: "50×2 NFE · CFG 5.0", src: "static/videos/t2v/case2/wan14b.mp4" },
-        { label: "AccVideo", spec: "10 NFE · CFG 1.0", src: "static/videos/t2v/case2/accvideo.mp4" },
+        { label: "AccVideo", spec: "5 NFE · CFG 1.0", src: "static/videos/t2v/case2/accvideo.mp4" },
         { label: "CausVid", spec: "4 NFE · CFG 1.0", src: "static/videos/t2v/case2/causvid.mp4" },
         { label: "DMD2", spec: "4 NFE · CFG 1.0", src: "static/videos/t2v/case2/dmd2.mp4" },
         { label: "VDOT (Balanced L2)", spec: "4 NFE · CFG 1.0", src: "static/videos/t2v/case2/vdot.mp4" },
@@ -44,7 +44,7 @@ window.VDOTPP_DATA = {
       cols: 3,
       items: [
         { label: "Wan2.1-14B Teacher", spec: "50×2 NFE · CFG 5.0", src: "static/videos/t2v/case3/wan14b.mp4" },
-        { label: "AccVideo", spec: "10 NFE · CFG 1.0", src: "static/videos/t2v/case3/accvideo.mp4" },
+        { label: "AccVideo", spec: "5 NFE · CFG 1.0", src: "static/videos/t2v/case3/accvideo.mp4" },
         { label: "CausVid", spec: "4 NFE · CFG 1.0", src: "static/videos/t2v/case3/causvid.mp4" },
         { label: "DMD2", spec: "4 NFE · CFG 1.0", src: "static/videos/t2v/case3/dmd2.mp4" },
         { label: "VDOT (Balanced L2)", spec: "4 NFE · CFG 1.0", src: "static/videos/t2v/case3/vdot.mp4" },
@@ -62,7 +62,7 @@ window.VDOTPP_DATA = {
       cols: 3,
       items: [
         { label: "Wan2.1-I2V Teacher", spec: "50×2 NFE · CFG 5.0", src: "static/videos/i2v/case1/wan14b.mp4" },
-        { label: "AccVideo", spec: "10 NFE · CFG 1.0", src: "static/videos/i2v/case1/accvideo.mp4" },
+        { label: "AccVideo", spec: "5 NFE · CFG 1.0", src: "static/videos/i2v/case1/accvideo.mp4" },
         { label: "CausVid", spec: "4 NFE · CFG 1.0", src: "static/videos/i2v/case1/causvid.mp4" },
         { label: "DMD2", spec: "4 NFE · CFG 1.0", src: "static/videos/i2v/case1/dmd2.mp4" },
         { label: "VDOT (Balanced L2)", spec: "4 NFE · CFG 1.0", src: "static/videos/i2v/case1/vdot.mp4" },
@@ -76,7 +76,7 @@ window.VDOTPP_DATA = {
       cols: 3,
       items: [
         { label: "Wan2.1-I2V Teacher", spec: "50×2 NFE · CFG 5.0", src: "static/videos/i2v/case2/wan14b.mp4" },
-        { label: "AccVideo", spec: "10 NFE · CFG 1.0", src: "static/videos/i2v/case2/accvideo.mp4" },
+        { label: "AccVideo", spec: "5 NFE · CFG 1.0", src: "static/videos/i2v/case2/accvideo.mp4" },
         { label: "CausVid", spec: "4 NFE · CFG 1.0", src: "static/videos/i2v/case2/causvid.mp4" },
         { label: "DMD2", spec: "4 NFE · CFG 1.0", src: "static/videos/i2v/case2/dmd2.mp4" },
         { label: "VDOT (Balanced L2)", spec: "4 NFE · CFG 1.0", src: "static/videos/i2v/case2/vdot.mp4" },
@@ -90,7 +90,7 @@ window.VDOTPP_DATA = {
       cols: 3,
       items: [
         { label: "Wan2.1-I2V Teacher", spec: "50×2 NFE · CFG 5.0", src: "static/videos/i2v/case3/wan14b.mp4" },
-        { label: "AccVideo", spec: "10 NFE · CFG 1.0", src: "static/videos/i2v/case3/accvideo.mp4" },
+        { label: "AccVideo", spec: "5 NFE · CFG 1.0", src: "static/videos/i2v/case3/accvideo.mp4" },
         { label: "CausVid", spec: "4 NFE · CFG 1.0", src: "static/videos/i2v/case3/causvid.mp4" },
         { label: "DMD2", spec: "4 NFE · CFG 1.0", src: "static/videos/i2v/case3/dmd2.mp4" },
         { label: "VDOT (Balanced L2)", spec: "4 NFE · CFG 1.0", src: "static/videos/i2v/case3/vdot.mp4" },
@@ -239,7 +239,7 @@ window.VDOTPP_DATA = {
         { name: "HunyuanVideo", base: "13B", nfe: "50×2", vals: ["65.11", "95.16", "47.67", "65.70", "99.07", "92.66"], avg: 77.56 },
         { name: "Wan2.1-T2V (Teacher)", base: "Wan-14B", nfe: "50×2", vals: ["68.76", "97.49", "36.20", "68.20", "98.59", "96.99"], avg: 77.70 },
         { name: "CausVid", base: "Wan-14B", nfe: "4", vals: ["68.54", "97.17", "34.17", "69.14", "98.36", "97.34"], avg: 77.45 },
-        { name: "AccVideo", base: "Wan-14B", nfe: "10", vals: ["69.32", "97.85", "30.06", "62.29", "98.85", "97.13"], avg: 75.92 },
+        { name: "AccVideo", base: "Wan-14B", nfe: "5", vals: ["69.32", "97.85", "30.06", "62.29", "98.85", "97.13"], avg: 75.92 },
         { name: "rCM", base: "Wan-14B", nfe: "4", vals: ["69.87", "97.20", "32.54", "69.30", "98.66", "96.92"], avg: 77.42 },
         { name: "DMD2", base: "Wan-14B", nfe: "4", vals: ["68.00", "96.16", "40.66", "70.54", "98.36", "95.38"], avg: 78.18 },
         { name: "VDOT (CVPR'26)", base: "Wan-14B", nfe: "4", vals: ["69.03", "97.73", "32.52", "70.25", "99.01", "97.18"], avg: 77.62, kind: "vdot" },
@@ -254,7 +254,7 @@ window.VDOTPP_DATA = {
         { name: "Step-Video-TI2V", base: "30B", nfe: "50×2", vals: ["63.74", "96.12", "37.34", "68.38", "97.40", "95.36"], avg: 76.39 },
         { name: "Wan2.1-I2V (Teacher)", base: "Wan-14B", nfe: "50×2", vals: ["65.03", "96.05", "42.54", "70.47", "98.19", "95.23"], avg: 77.92 },
         { name: "CausVid", base: "Wan-14B", nfe: "4", vals: ["64.87", "95.03", "38.12", "70.85", "97.35", "94.32"], avg: 76.76 },
-        { name: "AccVideo", base: "Wan-14B", nfe: "10", vals: ["63.09", "96.02", "18.21", "69.28", "97.88", "95.62"], avg: 73.35 },
+        { name: "AccVideo", base: "Wan-14B", nfe: "5", vals: ["63.09", "96.02", "18.21", "69.28", "97.88", "95.62"], avg: 73.35 },
         { name: "DMD2", base: "Wan-14B", nfe: "4", vals: ["63.74", "95.00", "38.59", "69.64", "97.47", "94.00"], avg: 76.40 },
         { name: "VDOT (CVPR'26)", base: "Wan-14B", nfe: "4", vals: ["65.42", "96.95", "21.41", "70.07", "98.53", "96.76"], avg: 74.86, kind: "vdot" },
         { name: "VDOT++ (Ours)", base: "Wan-14B", nfe: "4", vals: ["65.25", "95.38", "45.07", "71.64", "97.91", "95.03"], avg: 78.38, kind: "ours" }
