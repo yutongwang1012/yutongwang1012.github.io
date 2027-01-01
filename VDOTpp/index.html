@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VDOT++: Unified Few-Step Video Generation via Unbalanced Optimal Transport Distillation</title>
+  <meta name="description" content="VDOT++: Unified Few-Step Video Generation via Unbalanced Optimal Transport Distillation (arXiv:2610.03221)">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="VDOT++: Unified Few-Step Video Generation via Unbalanced Optimal Transport Distillation">
+  <meta property="og:description" content="Unified 4-step CFG-free video generation across T2V, I2V, and controllable video creation via asymmetric unbalanced optimal transport distillation (25× fewer NFEs).">
+  <meta property="og:url" content="https://yutongwang1012.github.io/VDOTpp/">
+  <meta property="og:image" content="https://yutongwang1012.github.io/VDOTpp/static/posters/teaser_t2v.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="VDOT++: Unified Few-Step Video Generation via Unbalanced Optimal Transport Distillation">
+  <meta name="twitter:description" content="Unified 4-step CFG-free video generation across T2V, I2V, and controllable video creation via asymmetric unbalanced optimal transport distillation (25× fewer NFEs).">
+  <meta name="twitter:image" content="https://yutongwang1012.github.io/VDOTpp/static/posters/teaser_t2v.jpg">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath stroke='%232563eb' d='M4 8l7 16 7-16'/%3E%3Cpath stroke='%23e0532f' d='M24 11v10M19 16h10'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="static/css/style.css">
+  <script>
+    (function () {
+      try {
+        var s = localStorage.getItem("vdotpp-theme");
+        if (s === "dark" || (!s && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+          document.documentElement.classList.add("dark-init");
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script defer src="static/js/gallery-data.js"></script>
+  <script defer src="static/js/ot-animations.js"></script>
+  <script defer src="static/js/main.js"></script>
+</head>
+<body>
+
+  <!-- ===== Minimalist Centered Top Navigation ===== -->
+  <nav class="nav-top" id="nav-top">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-link nav-home" data-t="Home">Home</a>
+      <a href="#abstract" class="nav-link active" data-t="Abstract">Abstract</a>
+      <a href="#method" class="nav-link" data-t="Method">Method</a>
+      <a href="#results" class="nav-link" data-t="Results">Results</a>
+      <a href="#bibtex" class="nav-link" data-t="BibTeX">BibTeX</a>
+      <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">
+        <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ===== Hero ===== -->
+  <section id="hero" class="hero">
+    <div class="hero-inner">
+      <h1 class="hero-title" id="hero-title">
+        <span class="title-p1"><span class="k-uot">VDOT</span><span class="k-l1">++</span></span>
+        <span class="title-p2">Unified Few-Step Video Generation via <span class="k-l1">Unbalanced</span> <span class="k-uot">Optimal Transport Distillation</span></span>
+      </h1>
+
+      <div class="hero-authors">
+        <span class="author"><a href="https://yutongwang1012.github.io/" target="_blank" rel="noopener">Yutong Wang</a><sup>1</sup>,</span>
+        <span class="author"><a href="https://xingtongge.github.io/" target="_blank" rel="noopener">Xingtong Ge</a><sup>3</sup>,</span>
+        <span class="author"><a href="https://scholar.google.com/citations?user=Fph9h7kAAAAJ&amp;hl=en" target="_blank" rel="noopener">Enhuai Liu</a><sup>1</sup>,</span>
+        <span class="author"><a href="https://yunke-wang.github.io/" target="_blank" rel="noopener">Yunke Wang</a><sup>1</sup>,</span>
+        <span class="author"><a href="https://tianfan.info/" target="_blank" rel="noopener">Tianfan Xue</a><sup>2,4</sup>,</span>
+        <span class="author"><a href="https://mmlab.siat.ac.cn/yuqiao/" target="_blank" rel="noopener">Yu Qiao</a><sup>2</sup>,</span>
+        <span class="author"><a href="https://wyhsirius.github.io/" target="_blank" rel="noopener">Yaohui Wang</a><sup>2</sup>,</span>
+        <span class="author"><a href="https://scholar.google.com/citations?user=3fWSC8YAAAAJ&amp;hl=en" target="_blank" rel="noopener">Xinyuan Chen</a><sup>2&dagger;</sup>,</span>
+        <span class="author"><a href="http://changxu.xyz/" target="_blank" rel="noopener">Chang Xu</a><sup>1&dagger;</sup></span>
+      </div>
+
+      <div class="hero-affiliation">
+        <span><sup>1</sup>The University of Sydney</span>
+        <span class="dot">&middot;</span>
+        <span><sup>2</sup>Shanghai AI Laboratory</span>
+        <span class="dot">&middot;</span>
+        <span><sup>3</sup>HKUST</span>
+        <span class="dot">&middot;</span>
+        <span><sup>4</sup>CUHK</span>
+      </div>
+      <div class="hero-note">
+        <sup>&dagger;</sup>Corresponding authors &nbsp;&middot;&nbsp; Extended journal version of <a href="https://vdot-page.github.io/" target="_blank" rel="noopener">VDOT (CVPR 2026)</a>
+      </div>
+
+      <div class="pub-links">
+        <a href="https://arxiv.org/pdf/2610.03221" target="_blank" rel="noopener" title="Open paper PDF">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          Paper
+        </a>
+        <a href="https://arxiv.org/abs/2610.03221" target="_blank" rel="noopener" title="Open arXiv page">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          arXiv
+        </a>
+        <a href="https://github.com/hhhh1138/VDOT" target="_blank" rel="noopener" title="Unified VDOT &amp; VDOT++ GitHub repository">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          Code
+        </a>
+        <a href="https://huggingface.co/yutongwang1012/VDOTpp" target="_blank" rel="noopener" title="VDOT++ checkpoints on HuggingFace">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+          Weights
+        </a>
+        <a href="https://huggingface.co/datasets/yutongwang1012/UVCBench" target="_blank" rel="noopener" title="UVCBench benchmark on HuggingFace">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+          UVCBench
+        </a>
+        <a href="#bibtex" title="Jump to BibTeX">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"/><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"/></svg>
+          BibTeX
+        </a>
+      </div>
+
+      <!-- 2x2 Tight Hero Mosaic (3px hairline gap, live 4-step VDOT++ MP4 generations) -->
+      <div class="hero-teaser">
+        <div class="tz">
+          <div class="tz-row">
+            <figure class="tz-cell">
+              <img class="tz-poster" src="static/posters/teaser_t2v.jpg" alt="Text-to-Video VDOT++ 4-step generation">
+              <video autoplay muted loop playsinline preload="auto" poster="static/posters/teaser_t2v.jpg" src="static/videos/t2v/case1/auot.mp4"
+                onloadeddata="this.classList.add('ready')"></video>
+              <figcaption class="tz-label"><b>25&times; &middot; 4 NFE</b>Text-to-Video &middot; Wan2.1-14B</figcaption>
+            </figure>
+            <figure class="tz-cell">
+              <img class="tz-poster" src="static/posters/teaser_i2v.jpg" alt="Image-to-Video VDOT++ 4-step generation">
+              <video autoplay muted loop playsinline preload="auto" poster="static/posters/teaser_i2v.jpg" src="static/videos/i2v/case1/auot.mp4"
+                onloadeddata="this.classList.add('ready')"></video>
+              <figcaption class="tz-label"><b>25&times; &middot; 4 NFE</b>Image-to-Video &middot; Wan2.1-I2V-14B</figcaption>
+            </figure>
+          </div>
+          <div class="tz-row">
+            <figure class="tz-cell">
+              <img class="tz-poster" src="static/posters/teaser_v2v.jpg" alt="Flow-Controlled V2V VDOT++ 4-step generation">
+              <video autoplay muted loop playsinline preload="auto" poster="static/posters/teaser_v2v.jpg" src="static/videos/vace/flow/vdotpp.mp4"
+                onloadeddata="this.classList.add('ready')"></video>
+              <figcaption class="tz-label"><b>25&times; &middot; 4 NFE</b>Flow-Controlled V2V &middot; VACE-14B</figcaption>
+            </figure>
+            <figure class="tz-cell">
+              <img class="tz-poster" src="static/posters/teaser_r2v.jpg" alt="Composite Reference plus Scribble VDOT++ 4-step generation">
+              <video autoplay muted loop playsinline preload="auto" poster="static/posters/teaser_r2v.jpg" src="static/videos/vace/ref_scribble/vdotpp.mp4"
+                onloadeddata="this.classList.add('ready')"></video>
+              <figcaption class="tz-label"><b>25&times; &middot; 4 NFE</b>Composite Ref + Scribble &middot; VACE-14B</figcaption>
+            </figure>
+          </div>
+        </div>
+        <p class="hero-teaser-prompt">
+          <strong>VDOT++ 4-step generations across T2V, I2V, and controllable video creation.</strong>
+          VDOT++ distills 14B video diffusion models into classifier-free-guidance-free 4-step generators (<span class="key">25&times; fewer backbone evaluations</span> than 100-NFE teachers) under one unified training recipe, matching or exceeding teacher quality across VBench, VBench-I2V, UVCBench, and VACE-Benchmark.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Abstract ===== -->
+  <section id="abstract" class="content-section">
+    <div class="section-inner">
+      <h2 class="section-heading reveal">Abstract</h2>
+      <div class="section-body reveal">
+        <p>
+          Distribution matching distillation (DMD) reduces the sampling cost of large video diffusion models, yet its mode-seeking reverse Kullback&ndash;Leibler objective can miss uncovered teacher modes or produce unstable gradients when student and teacher distributions overlap poorly. Our conference version, <strong>VDOT</strong>, addressed this issue for densely conditioned tasks through balanced optimal transport distillation (OTD), but full-mass squared-$\ell_2$ spatial matching weakens for Text-to-Video (T2V) and Image-to-Video (I2V), where one prompt or initial frame admits many valid spatial layouts and motions.
+        </p>
+      </div>
+
+      <!-- Borderless Vector SVG Problem Diagram (sharp at any zoom, drawn directly on section canvas) -->
+      <svg id="abstract-svg" class="abs-svg reveal" viewBox="0 0 1080 278" role="img" aria-label="Comparison of DMD reverse-KL, balanced squared-L2 OTD (VDOT), and asymmetric L1 unbalanced OTD (VDOT++)"></svg>
+
+      <div class="section-body reveal">
+        <p>
+          We present <strong>VDOT++</strong>, a unified distillation framework applied across T2V, I2V, and VACE-style controllable video creation. It makes OTD robust to output diversity through an <span class="ul" style="--i:0"><span class="k-uot">asymmetric unbalanced OT</span> formulation</span> that lets unreliable student tokens carry reduced mass while preserving coverage of teacher tokens (<em>whom to match</em>), paired with an <span class="ul" style="--i:1"><span class="k-l1">$\ell_1$ ground cost</span></span> that replaces blurry mean-based averaging with a coordinate-wise weighted median (<em>how to aggregate</em>).
+        </p>
+        <p>
+          We further combine distribution matching and register-token adversarial refinement through <span class="ul" style="--i:2">sequential backward passes</span> that accumulate a joint update within a single-graph 14B memory budget. Across VBench, VBench-I2V, UVCBench, and the VACE benchmark, our <span class="ul" style="--i:3">4-step generators</span> match or outperform 100-NFE teachers and strong 4-step baselines across all three task families.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Method ===== -->
+  <section id="method" class="content-section">
+    <div class="section-inner">
+      <h2 class="section-heading reveal">Method</h2>
+
+      <!-- Stage 1: Live Vector SVG Asymmetric Sinkhorn Simulator (Paper Fig. 3 bottom brought to life) -->
+      <div class="c2s-anim reveal" id="sinkhorn-stage">
+        <div class="anim-bar">
+          <div class="tb-groups seg-compact" role="tablist" aria-label="Transport formulation">
+            <button type="button" class="tb-grp" data-ot-mode="dmd" data-t="(a) DMD">(a) DMD</button>
+            <button type="button" class="tb-grp" data-ot-mode="vdot" data-t="(b) Balanced OTD (VDOT)">(b) Balanced OTD (VDOT)</button>
+            <button type="button" class="tb-grp" data-ot-mode="sym" data-t="(c) Symmetric UOT">(c) Symmetric UOT</button>
+            <button type="button" class="tb-grp on" data-ot-mode="vdotpp" data-t="(d) AUOT (VDOT++)">(d) AUOT (VDOT++)</button>
+          </div>
+          <span class="anim-meta">Live log-domain Sinkhorn &middot; 60 iterations (Algorithm 2)</span>
+        </div>
+
+        <svg id="sinkhorn-svg" class="vector-stage" viewBox="0 0 1040 442" role="img" aria-label="Interactive frame-wise spatial-token optimal transport plan, video token grids, and student/teacher marginals"></svg>
+
+        <div class="anim-knobs">
+          <label class="knob-item">
+            <span>Student penalty $\tau_s$</span>
+            <input type="range" id="slider-tau-s" min="0.03" max="12" step="0.05" value="0.10">
+            <span class="knob-val" id="val-tau-s">0.10</span>
+          </label>
+          <label class="knob-item">
+            <span>Teacher penalty $\tau_t$</span>
+            <input type="range" id="slider-tau-t" min="0.03" max="12" step="0.05" value="10.00">
+            <span class="knob-val" id="val-tau-t">10.00</span>
+          </label>
+          <label class="knob-item">
+            <span>Entropy $\epsilon$</span>
+            <input type="range" id="slider-eps" min="0.04" max="0.45" step="0.02" value="0.10">
+            <span class="knob-val" id="val-eps">0.10</span>
+          </label>
+        </div>
+
+        <p class="anim-cap" id="ot-mode-caption"></p>
+      </div>
+
+      <h3 class="spd-subhead reveal"><span class="k-uot">Asymmetric Relaxation</span> and <span class="k-l1">$\ell_1$ Median Aggregation</span></h3>
+      <div class="section-body reveal">
+        <p>
+          In distillation, the evolving student and fixed teacher play asymmetric roles: unsupported student tokens should carry attenuated mass so they do not pull the generator toward spurious matches, whereas difficult teacher tokens must remain covered. Replacing hard marginal equalities with separate generalized KL penalties ($\tau_s = 0.1 \ll \tau_t = 10.0$) yields distinct log-domain Sinkhorn damping factors $\rho_s = \tau_s / (\tau_s + \epsilon)$ and $\rho_t = \tau_t / (\tau_t + \epsilon)$.
+        </p>
+        <p>
+          Even after filtering unreliable pairs, remaining couplings under diverse conditions can connect a student token to distinct valid continuations. Replacing the squared-$\ell_2$ cost with the <span class="k-l1">$\ell_1$ Manhattan cost</span> shifts each row&rsquo;s stationary point from the transport-weighted mean $\bar{\mathbf{b}}_i$ to the coordinate-wise weighted median, preventing cross-mode blurring while naturally approaching balanced OTD when dense controls align spatial layouts.
+        </p>
+      </div>
+
+      <!-- Stage 2: Split Editorial Figure (Hybrid Contour-Field + Vector Aggregation Arena on Left, Borderless Typeset Math on Right) -->
+      <div class="method-split reveal">
+        <div class="split-fig">
+          <div class="split-fig-head">
+            <span>Ground-Cost Landscape: $\ell_2$ Mean vs. $\ell_1$ Median</span>
+            <div class="split-fig-actions">
+              <div class="mini-seg" role="tablist" aria-label="Contour landscape">
+                <button type="button" class="mini-seg-btn on" data-contour="l1">$\ell_1$ Landscape</button>
+                <button type="button" class="mini-seg-btn" data-contour="l2">$\ell_2$ Landscape</button>
+              </div>
+              <button type="button" class="text-action-btn" id="btn-replay-median">Replay</button>
+            </div>
+          </div>
+          <div class="median-stage-wrap">
+            <canvas id="median-bg-canvas" width="520" height="344" class="median-bg-cv" aria-hidden="true"></canvas>
+            <svg id="median-svg" class="vector-stage median-fg-svg" viewBox="0 0 520 344" style="cursor:grab;" role="img" aria-label="Interactive L2 weighted mean versus L1 weighted median loss landscape and trajectory"></svg>
+          </div>
+          <p class="anim-cap">
+            <strong>Drag Mode B or switch landscapes.</strong> Squared-$\ell_2$ forms a circular bowl centered at $\bar{\mathbf{b}}_i$ between modes (unbounded lever arm); $\ell_1$ forms polyhedral contours whose minimum locks onto Dominant Mode A.
+          </p>
+        </div>
+
+        <div class="split-eqs">
+          <div class="open-eq">
+            <p class="eq-head"><span class="k-uot">Asymmetric Unbalanced OT</span> <span class="eq-sec">(Sec. 4.5, Eqs. 13&ndash;16)</span></p>
+            <div class="eq-display">
+              $$\min_{T \ge 0}\; \langle C, T \rangle + \epsilon \mathcal{E}(T) + \tau_s \operatorname{KL}(T\mathbf{1}\,\|\,\mathbf{u}) + \tau_t \operatorname{KL}(T^\top\mathbf{1}\,\|\,\boldsymbol{\mu})$$
+            </div>
+            <div class="eq-display">
+              $$\begin{aligned}
+              f &\leftarrow \rho_s\!\big(\log\mathbf{u} - \operatorname{LSE}(\log K + g)\big), \\
+              g &\leftarrow \rho_t\!\big(\log\boldsymbol{\mu} - \operatorname{LSE}(\log K^\top + f)\big)
+              \end{aligned}$$
+            </div>
+            <p class="eq-note">where $\rho_s = \frac{\tau_s}{\tau_s + \epsilon}$, $\rho_t = \frac{\tau_t}{\tau_t + \epsilon}$, and $(\tau_s, \tau_t) = (0.1, 10.0)$.</p>
+          </div>
+
+          <div class="open-eq">
+            <p class="eq-head"><span class="k-l1">$\ell_1$ Subgradient &amp; Fused Objective</span> <span class="eq-sec">(Sec. 4.6&ndash;4.8, Eqs. 17, 21)</span></p>
+            <div class="eq-display">
+              $$\nabla_{\mathbf{a}_i} W = \sum_{j=1}^{J} T^*_{ij}\,\operatorname{sign}(\mathbf{a}_i - \mathbf{b}_j)$$
+            </div>
+            <div class="eq-display">
+              $$\mathcal{L}_G = w_{\text{DMD}}\mathcal{L}_{\text{DMD}} + w_{\text{OT}}\mathcal{L}_{\text{AUOT}} + a_G w_{\text{GAN-G}}\mathcal{L}_{\text{GAN-G}}$$
+            </div>
+            <p class="eq-note">Setting $\tau_s, \tau_t \to \infty$ with squared-$\ell_2$ cost recovers conference VDOT (<code>method: "vdot"</code>).</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stage 3: Gradient-Fused Sequential 14B Backward -->
+      <h3 class="spd-subhead reveal">Gradient-Fused Sequential Backward &amp; Register Discriminator</h3>
+      <div class="section-body reveal">
+        <p>
+          Alternating distribution matching and adversarial updates on separate steps causes objective oscillation, whereas backpropagating both losses simultaneously exceeds single-graph 14B activation memory. VDOT++ instead executes <span class="key">two sequential backward passes</span> per adversarial generator step: $\mathcal{L}_{\text{match}}$ backpropagates first and frees its computation graph, after which $\mathcal{L}_{\text{GAN-G}}$ re-runs the student on the identical noise trajectory $z$ using $K=4$ learnable register tokens in $F_\phi$ and accumulates into a single optimizer step.
+        </p>
+      </div>
+
+      <div class="c2s-anim reveal" id="pipeline-stage">
+        <div class="anim-bar">
+          <span class="anim-title-inline">Algorithm 1 &middot; Two-Pass Sequential Backward &amp; Register-Token Discriminator ($K=4$, Layers $\{15,25,35,39\}$)</span>
+          <div class="split-fig-actions">
+            <span class="anim-meta">Click timeline to scrub</span>
+            <button type="button" class="play-btn" id="btn-toggle-pipeline" aria-label="Pause or resume pipeline trace"></button>
+          </div>
+        </div>
+        <svg id="pipeline-svg" class="vector-stage" viewBox="0 0 1040 264" role="img" aria-label="Orthogonal architecture dataflow and 14B activation memory timeline profiler"></svg>
+      </div>
+
+      <details class="spd-collapse reveal" style="margin-top:22px;">
+        <summary class="spd-subsubhead">Full Paper Architecture Overview (Fig. 3)</summary>
+        <div class="paper-fig-wrap">
+          <img src="static/img/framework.png" alt="Overview of VDOT++ framework from Paper Figure 3">
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ===== Results ===== -->
+  <section id="results" class="content-section">
+    <div class="section-inner">
+      <h2 class="section-heading reveal">Results</h2>
+
+      <div class="section-body reveal">
+        <p>
+          With <span class="key">4 denoising evaluations</span> and classifier-free guidance disabled ($w_{\text{cfg}} = 1.0$), VDOT++ achieves a VBench normalized average of <span class="key">81.59 on T2V</span> (surpassing the 100-NFE Wan2.1-14B teacher at 77.70 and 4-NFE DMD2 at 78.18) and <span class="key">78.38 on VBench-I2V</span> (exceeding the teacher at 77.92 and balanced-$\ell_2$ VDOT at 74.86). On condition-based generation, VDOT++ matches VDOT on dense pose, flow, and depth controls while substantially improving partially constrained tasks including outpainting, temporal extension, and multi-reference R2V.
+        </p>
+      </div>
+
+      <!-- 1. Multi-Row Photographic Denoising Speedup Race -->
+      <details class="spd-collapse" open>
+        <summary class="spd-subhead">Sampling Efficiency</summary>
+        <div class="c2s-anim race-fig" id="race-distill"></div>
+        <p class="replay-hint" id="race-replay-hint">Click anywhere on the figure to replay</p>
+      </details>
+
+      <!-- 2. Qualitative Video Comparisons across T2V, I2V, and VACE (UVCBench) -->
+      <details class="spd-collapse" open>
+        <summary class="spd-subhead">Qualitative Results</summary>
+
+        <details class="spd-collapse" open>
+          <summary class="spd-subsubhead">Text-to-Video (T2V) Comparison</summary>
+          <div class="qcar-toolbar">
+            <div class="tb-groups" id="t2v-tabs"></div>
+            <button type="button" class="text-action-btn" id="t2v-sync">Sync Restart</button>
+          </div>
+          <div class="qcar">
+            <button type="button" class="qcar-btn" id="t2v-prev" aria-label="Previous T2V case">&lsaquo;</button>
+            <div class="qcar-stage" id="t2v-car-stage"></div>
+            <button type="button" class="qcar-btn" id="t2v-next" aria-label="Next T2V case">&rsaquo;</button>
+          </div>
+          <div class="qcar-meta">
+            <div class="qcar-prompt" id="t2v-car-prompt"></div>
+            <div class="qcar-count" id="t2v-car-count"></div>
+          </div>
+        </details>
+
+        <details class="spd-collapse" open>
+          <summary class="spd-subsubhead">Image-to-Video (I2V) Comparison</summary>
+          <div class="qcar-toolbar">
+            <div class="tb-groups" id="i2v-tabs"></div>
+            <button type="button" class="text-action-btn" id="i2v-sync">Sync Restart</button>
+          </div>
+          <div class="qcar">
+            <button type="button" class="qcar-btn" id="i2v-prev" aria-label="Previous I2V case">&lsaquo;</button>
+            <div class="qcar-stage" id="i2v-car-stage"></div>
+            <button type="button" class="qcar-btn" id="i2v-next" aria-label="Next I2V case">&rsaquo;</button>
+          </div>
+          <div class="qcar-meta">
+            <div class="qcar-prompt" id="i2v-car-prompt"></div>
+            <div class="qcar-count" id="i2v-car-count"></div>
+          </div>
+        </details>
+
+        <details class="spd-collapse" open>
+          <summary class="spd-subsubhead">Controllable Video Creation &mdash; UVCBench (Single &amp; Composite Tasks)</summary>
+          <div class="qcar-toolbar">
+            <div class="tb-groups" id="vace-tabs"></div>
+            <button type="button" class="text-action-btn" id="vace-sync">Sync Restart</button>
+          </div>
+          <div class="qcar">
+            <button type="button" class="qcar-btn" id="vace-prev" aria-label="Previous VACE task">&lsaquo;</button>
+            <div class="qcar-stage" id="vace-car-stage"></div>
+            <button type="button" class="qcar-btn" id="vace-next" aria-label="Next VACE task">&rsaquo;</button>
+          </div>
+          <div class="qcar-meta">
+            <div class="qcar-prompt" id="vace-car-prompt"></div>
+            <div class="qcar-count" id="vace-car-count"></div>
+          </div>
+        </details>
+      </details>
+
+      <!-- 3. Quantitative Booktabs Tables -->
+      <details class="spd-collapse" open>
+        <summary class="spd-subhead">Quantitative Results</summary>
+        <div class="tb-groups">
+          <button type="button" class="tb-grp on" data-qtab="t2v" data-t="VBench (T2V)">VBench (T2V)</button>
+          <button type="button" class="tb-grp" data-qtab="i2v" data-t="VBench-I2V">VBench-I2V</button>
+          <button type="button" class="tb-grp" data-qtab="vace" data-t="UVCBench & VACE">UVCBench &amp; VACE</button>
+          <button type="button" class="tb-grp" data-qtab="ablation" data-t="Controlled Ablations">Controlled Ablations</button>
+        </div>
+        <div id="quant-table-root"></div>
+        <p class="tb-cap" id="quant-table-cap"></p>
+      </details>
+    </div>
+  </section>
+
+  <!-- ===== BibTeX ===== -->
+  <section id="bibtex" class="content-section">
+    <div class="section-inner">
+      <h2 class="section-heading reveal">BibTeX</h2>
+      <div class="bibtex-wrap reveal">
+        <button type="button" class="copy-link-btn" id="btn-copy-bib">Copy</button>
+        <pre class="bibtex-block"><code id="bibtex-content">@article{wang2026vdotpp,
+  author    = {Wang, Yutong and Ge, Xingtong and Liu, Enhuai and Wang, Yunke and Xue, Tianfan and Qiao, Yu and Wang, Yaohui and Chen, Xinyuan and Xu, Chang},
+  title     = {VDOT++: Unified Few-Step Video Generation via Unbalanced Optimal Transport Distillation},
+  journal   = {arXiv preprint arXiv:2610.03221},
+  year      = {2026},
+}
+
+@inproceedings{wang2026vdot,
+  author    = {Wang, Yutong and Zhang, Haiyu and Xue, Tianfan and Qiao, Yu and Wang, Yaohui and Xu, Chang and Chen, Xinyuan},
+  title     = {VDOT: Efficient Unified Video Creation via Optimal Transport Distillation},
+  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  pages     = {9273--9283},
+  year      = {2026},
+}</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Footer ===== -->
+  <footer class="site-footer">
+    <p>VDOT &amp; VDOT++ Project Page.</p>
+  </footer>
+
+</body>
+</html>
